@@ -9,7 +9,6 @@ import { FoldersModule } from './folders/folders.module';
 import { PhotosModule } from './photos/photos.module';
 import { PaymentsModule } from './payments/payments.module';
 import { User, Folder, Photo } from './entities';
-import { API_CONFIG } from './common/config';
 
 @Module({
   imports: [
@@ -18,11 +17,11 @@ import { API_CONFIG } from './common/config';
     }),
     TypeOrmModule.forRoot({
       type: 'postgres',
-      host: API_CONFIG.DB_CONFIG.host,
-      port: API_CONFIG.DB_CONFIG.port,
-      username: API_CONFIG.DB_CONFIG.username,
-      password: API_CONFIG.DB_CONFIG.password,
-      database: API_CONFIG.DB_CONFIG.database,
+      host: process.env.DB_HOST || 'localhost',
+      port: parseInt(process.env.DB_PORT || '5432'),
+      username: process.env.DB_USERNAME,
+      password: process.env.DB_PASSWORD,
+      database: process.env.DB_DATABASE,
       entities: [User, Folder, Photo],
       synchronize: true, // só usar em desenvolvimento
       logging: true,

@@ -19,7 +19,11 @@ async function bootstrap() {
 
   // Habilitar CORS
   app.enableCors({
-    origin: API_CONFIG.FRONTEND_URL,
+    origin: [
+      'http://localhost:5173',
+      'http://localhost:5174',
+      API_CONFIG.FRONTEND_URL,
+    ],
     credentials: true,
   });
 
