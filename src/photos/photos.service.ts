@@ -24,13 +24,11 @@ export class PhotosService {
 
   // Type guard para verificar se é um arquivo válido
   private isValidFile(file: any): file is Express.Multer.File {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     return (
       file &&
       typeof file === 'object' &&
       'buffer' in file &&
       'mimetype' in file &&
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
       Buffer.isBuffer(file.buffer)
     );
   }
