@@ -44,6 +44,16 @@ export class UsersController {
     },
   })
   async getProfile(@Request() req: AuthRequest) {
-    return this.usersService.getProfile(req.user.userId);
+    console.log('========================================');
+    console.log('UsersController: Requisição de perfil recebida');
+    console.log('UsersController: Headers da requisição:', req.headers);
+    console.log('UsersController: Authorization header:', req.headers['authorization']);
+    console.log('UsersController: Dados do usuário no token:', req.user);
+    console.log('========================================');
+    
+    const profile = await this.usersService.getProfile(req.user.userId);
+    console.log('UsersController: Perfil retornado:', profile);
+    
+    return profile;
   }
 }

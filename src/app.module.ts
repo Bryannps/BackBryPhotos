@@ -25,6 +25,8 @@ import { User, Folder, Photo } from './entities';
       entities: [User, Folder, Photo],
       synchronize: true, // só usar em desenvolvimento
       logging: true,
+      dropSchema: false, // não apagar schema automaticamente
+      schema: 'public', // usar schema public
     }),
     AuthModule,
     UsersModule,

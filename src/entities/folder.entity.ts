@@ -7,10 +7,10 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import { User } from './user.entity';
+import { User } from './users.entity';
 import { Photo } from './photo.entity';
 
-@Entity()
+@Entity('folder')
 export class Folder {
   @PrimaryGeneratedColumn('uuid')
   id: string;

@@ -7,8 +7,9 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
-import { User } from '../entities/user.entity';
+import { User } from '../entities/users.entity';
 import { RegisterDto, LoginDto } from './dto/auth.dto';
+import { API_CONFIG } from '../common/config';
 
 @Injectable()
 export class AuthService {
@@ -16,7 +17,9 @@ export class AuthService {
     @InjectRepository(User)
     private userRepository: Repository<User>,
     private jwtService: JwtService,
-  ) {}
+  ) {
+    console.log('AuthService: Inicializando com JWT_SECRET:', API_CONFIG.JWT_SECRET);
+  }
 
   async register(registerDto: RegisterDto) {
     const { name, email, password } = registerDto;
@@ -54,7 +57,7 @@ export class AuthService {
         name: user.name,
         email: user.email,
       },
-      token,
+      access_token: token,
     };
   }
 
@@ -81,6 +84,10 @@ export class AuthService {
     const payload = { sub: user.id, email: user.email };
     const token = this.jwtService.sign(payload);
 
+    console.log('AuthService: Login bem-sucedido');
+    console.log('AuthService: Payload do JWT:', payload);
+    console.log('AuthService: Token gerado:', token.substring(0, 50) + '...');
+
     return {
       message: 'Login realizado com sucesso',
       user: {
@@ -88,7 +95,7 @@ export class AuthService {
         name: user.name,
         email: user.email,
       },
-      token,
+      access_token: token,
     };
   }
 }

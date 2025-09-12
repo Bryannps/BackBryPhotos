@@ -28,7 +28,7 @@ export class AuthController {
           name: 'João Silva',
           email: 'joao@email.com',
         },
-        token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
+        access_token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
       },
     },
   })
@@ -79,7 +79,7 @@ export class AuthController {
           name: 'João Silva',
           email: 'joao@email.com',
         },
-        token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
+        access_token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
       },
     },
   })

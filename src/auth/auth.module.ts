@@ -5,15 +5,16 @@ import { PassportModule } from '@nestjs/passport';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { JwtStrategy } from './jwt.strategy';
-import { User } from '../entities/user.entity';
+import { User } from '../entities/users.entity';
+import { API_CONFIG } from '../common/config';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([User]),
     PassportModule,
     JwtModule.register({
-      secret: process.env.JWT_SECRET || 'seu_jwt_secret_muito_seguro_aqui',
-      signOptions: { expiresIn: '7d' },
+      secret: API_CONFIG.JWT_SECRET,
+      signOptions: { expiresIn: API_CONFIG.JWT_EXPIRES_IN },
     }),
   ],
   controllers: [AuthController],

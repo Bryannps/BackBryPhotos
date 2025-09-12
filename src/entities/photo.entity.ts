@@ -8,7 +8,7 @@ import {
 } from 'typeorm';
 import { Folder } from './folder.entity';
 
-@Entity()
+@Entity('photo')
 export class Photo {
   @PrimaryGeneratedColumn('uuid')
   id: string;
