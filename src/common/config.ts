@@ -6,6 +6,7 @@ export const API_CONFIG = {
   ALLOWED_IMAGE_TYPES: ['image/jpeg', 'image/png', 'image/webp'],
 
   // Configurações JWT
+  JWT_SECRET: process.env.JWT_SECRET || 'fallback_secret_key',
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '7d',
 
   // Configurações do banco

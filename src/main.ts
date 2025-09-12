@@ -17,14 +17,20 @@ async function bootstrap() {
   app.useGlobalFilters(new GlobalExceptionFilter());
   app.useGlobalInterceptors(new ResponseInterceptor());
 
-  // Habilitar CORS
+  // Habilitar CORS de forma mais flexível
   app.enableCors({
-    origin: [
-      'http://localhost:5173',
-      'http://localhost:5174',
-      API_CONFIG.FRONTEND_URL,
-    ],
+    origin: process.env.NODE_ENV === 'production' 
+      ? [API_CONFIG.FRONTEND_URL] 
+      : [
+          'http://localhost:5173',
+          'http://localhost:5174',
+          'http://localhost:3000',
+          'http://127.0.0.1:5173',
+          API_CONFIG.FRONTEND_URL,
+        ],
     credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
   });
 
   // Pipe de validação global
